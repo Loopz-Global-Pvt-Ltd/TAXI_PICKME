@@ -40,7 +40,7 @@ export default function BookingPage() {
 
   const [vehicle, setVehicle] = useState<Vehicle | null>(null)
   const [isLoadingVehicle, setIsLoadingVehicle] = useState(true)
-  const { formatPrice } = useCurrency()
+  const { currency, formatPrice , getCurrencyDisplayName} = useCurrency()
 
   const [tripData, setTripData] = useState({
     pickupLocation: "",
@@ -348,12 +348,11 @@ export default function BookingPage() {
                     </div>
                     <div className="flex justify-between items-center mb-4">
                       <span className="text-sm text-muted-foreground">Avg Rate</span>
-                      <span className="text-sm font-medium text-foreground">{formatPrice(effectiveRate)}/km</span>
-                    </div>
+                      {`${getCurrencyDisplayName(currency)} ${formatPrice(Math.round(totalPrice))}`}                    </div>
                     <div className="flex justify-between items-center pt-4 border-t border-border">
                       <span className="font-semibold text-foreground">Total Fare</span>
                       <span className="text-2xl font-bold text-primary">
-                        {formatPrice(Math.round(totalPrice))}
+                      {`${getCurrencyDisplayName(currency)} ${formatPrice(Math.round(totalPrice))}`}
                       </span>
                     </div>
                   </div>
@@ -432,7 +431,7 @@ export default function BookingPage() {
                         Calculated with tiered rates
                       </p>
                     </div>
-                    <p className="text-lg font-semibold text-foreground">{formatPrice(Math.round(totalPrice))}</p>
+                    <p className="text-lg font-semibold text-foreground"> {`${getCurrencyDisplayName(currency)} ${formatPrice(Math.round(totalPrice))}`}</p>
                   </div>
 
                   {/* Total */}
@@ -441,7 +440,9 @@ export default function BookingPage() {
                       <p className="text-lg font-bold text-foreground">Total Amount</p>
                       <p className="text-xs text-muted-foreground">All inclusive</p>
                     </div>
-                    <p className="text-2xl font-bold text-primary">{formatPrice(Math.round(totalPrice))}</p>
+                    <p className="text-2xl font-bold text-primary">
+                      {`${getCurrencyDisplayName(currency)} ${formatPrice(Math.round(totalPrice))}`}
+                    </p>
                   </div>
                 </div>
               </Card>

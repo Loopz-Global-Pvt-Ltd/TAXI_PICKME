@@ -43,7 +43,7 @@ export default function VehicleCard({ vehicle, estimatedDistance, pricingBreakdo
   const totalPrice = vehicle.estimatedTotalPrice || pricingBreakdown?.totalFare || (vehicle.price_per_km * distance)
   const effectiveRate = pricingBreakdown?.effectiveRatePerKm || vehicle.price_per_km
   const savings = pricingBreakdown?.savings || 0
-  const { formatPrice } = useCurrency()
+   const { currency, formatPrice , getCurrencyDisplayName} = useCurrency()
 
   // Build query params for booking page
   const bookingParams = new URLSearchParams({
@@ -128,7 +128,7 @@ export default function VehicleCard({ vehicle, estimatedDistance, pricingBreakdo
             <div>
               <div className="flex items-baseline gap-2">
                 <p className="text-2xl font-bold text-primary">
-                  {formatPrice(totalPrice)}
+                  {`${getCurrencyDisplayName(currency)} ${formatPrice(Math.round(totalPrice))}`}
                 </p>
                 {/* {savings > 0 && (
                   <span className="text-sm text-green-600 font-medium">
