@@ -11,6 +11,7 @@ interface BookingEmailData {
     vehicleCategory: string
     distanceKm: number
     totalPrice: number
+    currency: string
     specialRequests?: string
     tripType?: string
   }
@@ -162,7 +163,7 @@ interface BookingEmailData {
                     <tr>
                       <td style="color: #333333; font-size: 16px; font-weight: bold;">Total Amount:</td>
                       <td style="color: #10B981; font-size: 24px; font-weight: bold; text-align: right;">
-                        LKR ${data.totalPrice.toLocaleString()}
+                        ${data.currency} ${data.totalPrice.toLocaleString()}
                       </td>
                     </tr>
                     <tr>
@@ -258,7 +259,7 @@ interface BookingEmailData {
   
   ${data.specialRequests ? `SPECIAL REQUESTS\n----------------\n${data.specialRequests}\n\n` : ''}
   
-  TOTAL AMOUNT: LKR ${data.totalPrice.toLocaleString()}
+  TOTAL AMOUNT: ${data.currency} ${data.totalPrice.toLocaleString()}
   Payment Status: PENDING
   
   IMPORTANT INFORMATION
@@ -439,7 +440,7 @@ export function generateAdminBookingNotificationEmail(data: BookingEmailData): s
                   <tr>
                     <td style="color: #065F46; font-size: 16px; font-weight: bold;">💰 Total Booking Value:</td>
                     <td style="color: #065F46; font-size: 28px; font-weight: bold; text-align: right;">
-                      LKR ${data.totalPrice.toLocaleString()}
+                      ${data.currency} ${data.totalPrice.toLocaleString()}
                     </td>
                   </tr>
                   <tr>
@@ -558,7 +559,7 @@ ${data.specialRequests ? `SPECIAL REQUESTS\n----------------\n${data.specialRequ
 
 BOOKING VALUE
 -------------
-Total Amount: LKR ${data.totalPrice.toLocaleString()}
+Total Amount: ${data.currency} ${data.totalPrice.toLocaleString()}
 Payment Status: PENDING
 
 NEXT STEPS

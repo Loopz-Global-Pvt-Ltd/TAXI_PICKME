@@ -28,6 +28,7 @@ const createBookingSchema = z.object({
   estimatedDistanceKm: z.number().min(1).max(10000),
   specialRequests: z.string().max(1000).optional(),
   totalPrice: z.number().min(0),
+  currency: z.string().optional().default('USD'),
 })
 
 const bookingSearchSchema = z.object({
@@ -132,6 +133,7 @@ export async function POST(request: NextRequest) {
       vehicleCategory: booking.vehicle.category,
       distanceKm: validatedData.estimatedDistanceKm,
       totalPrice: validatedData.totalPrice,
+      currency: validatedData.currency,
       specialRequests: validatedData.specialRequests,
     }
 

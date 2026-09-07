@@ -155,6 +155,7 @@ export default function BookingPage() {
           pickupTime: tripData.pickupTime,
           estimatedDistanceKm: distanceKm,
           totalPrice: totalPrice,
+          currency: currency,
           specialRequests: formData.specialRequests,
         }),
       })
