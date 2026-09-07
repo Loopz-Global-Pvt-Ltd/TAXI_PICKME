@@ -155,8 +155,10 @@ export default function Header() {
               {/* Currency Selector */}
               <div className="relative group flex items-center">
                 <select 
-                  className={`bg-transparent font-bold cursor-pointer outline-none text-xs sm:text-base ${
-                    isScrolled ? "text-gray-900" : "text-gray-900"
+                  className={`px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg font-bold cursor-pointer outline-none text-xs sm:text-sm shadow-sm transition-all border ${
+                    isScrolled 
+                      ? "bg-white border-gray-200 text-gray-900 hover:bg-gray-50 focus:ring-2 focus:ring-gray-200" 
+                      : "bg-yellow-500/40 border-yellow-500/50 text-gray-900 hover:bg-yellow-500/60 focus:ring-2 focus:ring-yellow-600/30 text-shadow-sm"
                   }`}
                   value={currency}
                   onChange={(e) => setCurrency(e.target.value as 'USD'|'EUR'|'LKR')}
