@@ -102,16 +102,16 @@ export default function Header() {
                 className="w-full h-full object-contain"
               />
               </motion.div>
-              <div>
+              <div className="block">
               <h1
-                className={`font-bold text-lg sm:text-2xl transition-colors ${
+                className={`font-bold text-sm sm:text-2xl transition-colors sm:leading-normal leading-tight ${
                 isScrolled ? "text-gray-900" : "text-gray-900"
                 }`}
               >
-                Taxi Sri Lanka Tours
+                Taxi Sri Lanka<span className="hidden sm:inline"> Tours</span>
               </h1>
               <p
-                className={`text-[10px] sm:text-xs font-medium ${
+                className={`text-[10px] sm:text-xs font-medium hidden sm:block ${
                 isScrolled ? "text-gray-600" : "text-gray-800"
                 }`}
               >
@@ -147,10 +147,15 @@ export default function Header() {
                 </motion.div>
               ))}
               
-              {/* Currency Selector Desktop */}
+            </nav>
+
+            {/* CTA Button & Actions */}
+             <div className="flex items-center gap-2 sm:gap-4">
+              
+              {/* Currency Selector */}
               <div className="relative group flex items-center">
                 <select 
-                  className={`bg-transparent font-bold cursor-pointer outline-none ${
+                  className={`bg-transparent font-bold cursor-pointer outline-none text-xs sm:text-base ${
                     isScrolled ? "text-gray-900" : "text-gray-900"
                   }`}
                   value={currency}
@@ -161,10 +166,7 @@ export default function Header() {
                   <option value="LKR">LKR (Rs)</option>
                 </select>
               </div>
-            </nav>
 
-            {/* CTA Button - Desktop */}
-            <div className="flex items-center gap-4 ">
                 {(window.location.pathname === "/" || window.location.pathname === "/about" || window.location.pathname === "/contact") && (
                   <motion.button
                     onClick={() => {
@@ -176,31 +178,31 @@ export default function Header() {
                     }}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`px-4 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl font-bold shadow-lg transition-all text-sm sm:text-base ${
+                    className={`px-3 py-2 sm:px-6 sm:py-3 rounded-lg sm:rounded-xl font-bold shadow-lg transition-all text-xs sm:text-base whitespace-nowrap ${
                       isScrolled
                         ? "bg-gradient-to-r from-yellow-400 to-yellow-500 text-gray-900 hover:shadow-xl"
                         : "bg-gray-900 text-white hover:bg-gray-800"
                     }`}
                   >
-                    <BookCheck className="inline mr-2 sm:mr-2" size={16} />
-                    <span className="hidden sm:inline ">Book Now</span>
-                    <span className="sm:hidden">Book Now</span>
+                    <BookCheck className="hidden sm:inline mr-2" size={16} />
+                    <span className="hidden sm:inline">Book Now</span>
+                    <span className="sm:hidden">Book</span>
                   </motion.button>
                 )}
-            </div>
 
-            {/* Mobile Menu Button */}
-            <motion.button
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setIsOpen(!isOpen)}
-              className={`lg:hidden p-2 rounded-lg transition-colors ${
-                isScrolled
-                  ? "text-gray-900 hover:bg-gray-100"
-                  : "text-gray-900 hover:bg-gray-900/10"
-              }`}
-            >
-              {isOpen ? <X size={28} /> : <Menu size={28} />}
-            </motion.button>
+              {/* Mobile Menu Button */}
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                onClick={() => setIsOpen(!isOpen)}
+                className={`lg:hidden p-1 sm:p-2 rounded-lg transition-colors ${
+                  isScrolled
+                    ? "text-gray-900 hover:bg-gray-100"
+                    : "text-gray-900 hover:bg-gray-900/10"
+                }`}
+              >
+                {isOpen ? <X size={24} /> : <Menu size={24} />}
+              </motion.button>
+            </div>
           </div>
 
           {/* Mobile Navigation */}
@@ -260,21 +262,6 @@ export default function Header() {
                       <span className="font-medium">sritaxi@gmail.com</span>
                     </a>
                     
-                    {/* Currency Selector Mobile */}
-                    <div className={`flex items-center justify-between px-4 py-3 rounded-lg ${
-                        isScrolled ? "bg-gray-50" : "bg-gray-900/5"
-                    }`}>
-                      <span className="font-semibold text-gray-700">Currency</span>
-                      <select 
-                        className="bg-transparent font-bold text-gray-900 outline-none"
-                        value={currency}
-                        onChange={(e) => setCurrency(e.target.value as 'USD'|'EUR'|'LKR')}
-                      >
-                        <option value="USD">USD ($)</option>
-                        <option value="EUR">EUR (€)</option>
-                        <option value="LKR">LKR (Rs)</option>
-                      </select>
-                    </div>
                   </div>
 
                   {/* Mobile CTA */}
