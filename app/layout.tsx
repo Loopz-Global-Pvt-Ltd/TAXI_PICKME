@@ -154,6 +154,14 @@ export default function RootLayout({
             gtag('config', 'AW-17833215915');
           `}
         </Script>
+        
+        <Script
+          src="https://botify.lk/embed/widget.js"
+          data-botify-slug="taxi-sri-lanka"
+          data-position="left"
+          data-icon="botify"
+          strategy="afterInteractive"
+        />
 
         <CurrencyProvider>
           <MapsProvider>{children}</MapsProvider>
