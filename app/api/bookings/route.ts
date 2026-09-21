@@ -8,6 +8,7 @@ import {
   generateAdminBookingNotificationEmail,
   generateAdminBookingNotificationText 
 } from '@/lib/email/templates'
+import { getExchangeRates } from '@/lib/currency/sync'
 
 const createBookingSchema = z.object({
   vehicleId: z.number().positive(),
@@ -120,6 +121,10 @@ export async function POST(request: NextRequest) {
     })
 
     // Prepare email data
+    const rates = await getExchangeRates()
+    const rate = rates[validatedData.currency || 'USD'] || 1
+    const convertedTotalPrice = Math.round(validatedData.totalPrice * rate)
+
     const emailData = {
       bookingReference: booking.booking_reference,
       fullName: validatedData.fullName,
@@ -132,7 +137,7 @@ export async function POST(request: NextRequest) {
       vehicleName: booking.vehicle.name,
       vehicleCategory: booking.vehicle.category,
       distanceKm: validatedData.estimatedDistanceKm,
-      totalPrice: validatedData.totalPrice,
+      totalPrice: convertedTotalPrice,
       currency: validatedData.currency,
       specialRequests: validatedData.specialRequests,
     }
