@@ -294,17 +294,17 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div>
                     <Label htmlFor="name" className="text-sm font-semibold text-foreground mb-2 block">Full Name *</Label>
-                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" required className="h-12" />
+                    <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="John Doe" maxLength={100} required className="h-12" />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="email" className="text-sm font-semibold text-foreground mb-2 block">Email Address *</Label>
-                      <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" required className="h-12" />
+                      <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="john@example.com" maxLength={150} required className="h-12" />
                     </div>
                     <div>
                       <Label htmlFor="phone" className="text-sm font-semibold text-foreground mb-2 block">Phone Number</Label>
-                      <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+94 77 XXX XXXX" className="h-12" />
+                      <Input id="phone" name="phone" type="tel" value={formData.phone} onChange={handleChange} placeholder="+94 77 XXX XXXX" maxLength={20} className="h-12" />
                     </div>
                   </div>
 
@@ -324,7 +324,7 @@ export default function ContactPage() {
 
                   <div>
                     <Label htmlFor="message" className="text-sm font-semibold text-foreground mb-2 block">Your Message *</Label>
-                    <textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us how we can help you..." rows={6} required className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 text-foreground bg-background resize-none" />
+                    <textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Tell us how we can help you..." rows={6} maxLength={2000} required className="w-full px-4 py-3 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 text-foreground bg-background resize-none" />
                   </div>
 
                   <Button type="submit" disabled={isSubmitting} className="w-full h-14 bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white text-lg font-bold rounded-lg shadow-lg transition-all disabled:opacity-50">
