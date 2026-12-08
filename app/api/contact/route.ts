@@ -100,7 +100,7 @@ export async function POST(req: Request) {
       createdAt: new Date().toISOString(),
     };
 
-    const adminEmail = process.env.CONTACT_ADMIN_EMAIL || process.env.SMTP_FROM_EMAIL;
+    const adminEmail = process.env.ADMIN_EMAIL_EMAIL;
     if (!adminEmail) {
       return NextResponse.json({ success: false, error: "Admin email not configured" }, { status: 500 });
     }

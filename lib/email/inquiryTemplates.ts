@@ -189,7 +189,7 @@ function escapeHtml(input: string) {
             </td></tr>
   
             <tr><td style="padding:18px;background:#f9fafb;text-align:center;color:#6b7280;font-size:13px;">
-              <a href="mailto:${escapeHtml(String(process.env.SMTP_FROM_EMAIL || 'sritaxi@gmail.com'))}" style="color:#3b82f6;text-decoration:none">Open Admin</a> · <span style="margin-left:8px">© ${new Date().getFullYear()} Taxi Sri Lanka Tours</span>
+              <a href="mailto:${escapeHtml(String(process.env.SMTP_ADMIN_EMAIL || 'sritaxi@gmail.com'))}" style="color:#3b82f6;text-decoration:none">Open Admin</a> · <span style="margin-left:8px">© ${new Date().getFullYear()} Taxi Sri Lanka Tours</span>
             </td></tr>
   
           </table>

@@ -163,7 +163,7 @@ export async function POST(request: NextRequest) {
         html: generateAdminBookingNotificationEmail(emailData),
         text: generateAdminBookingNotificationText(emailData),
       }).then(() => {
-        console.log(`✅ Admin notification email sent to ${process.env.SMTP_FROM_EMAIL}`)
+        console.log(`✅ Admin notification email sent to ${process.env.SMTP_ADMIN_EMAIL}`)
       }).catch((error) => {
         console.error('❌ Failed to send admin notification email:', error)
       })
