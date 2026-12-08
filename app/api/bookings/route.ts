@@ -158,7 +158,7 @@ export async function POST(request: NextRequest) {
 
       // 2. Send notification email to admin
       sendEmail({
-        to: process.env.SMTP_FROM_EMAIL || 'sritaxi@gmail.com',
+        to: process.env.SMTP_ADMIN_EMAIL || 'sritaxi@gmail.com',
         subject: `🔔 New Booking Alert - ${booking.booking_reference} | ${validatedData.fullName}`,
         html: generateAdminBookingNotificationEmail(emailData),
         text: generateAdminBookingNotificationText(emailData),

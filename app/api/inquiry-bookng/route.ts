@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
 
       // admin notification
       (async () => {
-        const adminEmail = process.env.SMTP_FROM_EMAIL || "sritaxi@gmail.com"
+        const adminEmail = process.env.SMTP_ADMIN_EMAIL || "sritaxi@gmail.com"
         return sendEmail({
           to: adminEmail,
           subject: `🔔 New Inquiry - ${emailData.inquiryReference} | ${emailData.fullName}`,
